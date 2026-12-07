@@ -1,0 +1,227 @@
+#installow-logo-badge {
+  position: fixed;
+  z-index: 2147483640;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 17px;
+  height: 17px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ff5f9e, #ff85b3);
+  color: #ffffff;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.01em;
+  box-shadow: 0 2px 6px rgba(255, 95, 158, 0.45);
+  border: 1.5px solid #ffffff;
+  transform: translate(-50%, -50%);
+  transition: transform 0.18s ease, opacity 0.18s ease;
+  opacity: 0;
+}
+
+#installow-logo-badge.visible {
+  opacity: 1;
+}
+
+#installow-logo-badge.bump {
+  transform: translate(-50%, -50%) scale(1.28);
+}
+
+#installow-freeze-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483644;
+  background: rgba(255, 244, 248, 0.45);
+  backdrop-filter: blur(4px);
+  pointer-events: all;
+  animation: installowVeilFade 0.35s ease both;
+}
+
+#installow-break-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483643;
+  background: radial-gradient(circle at 50% 45%, rgba(255, 240, 248, 0.16), rgba(244, 232, 255, 0.28));
+  backdrop-filter: blur(2px);
+  pointer-events: all;
+  animation: installowVeilFade 0.45s ease both;
+}
+
+@keyframes installowVeilFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+#installow-break-banner {
+  position: fixed;
+  right: 18px;
+  top: calc(50% - 76px);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(8px);
+  border: 1.5px solid rgba(255, 158, 192, 0.85);
+  border-radius: 999px;
+  padding: 6px 14px;
+  color: #b51d54;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 6px 18px rgba(230, 73, 128, 0.14);
+  animation: installowBannerFloat 3s ease-in-out infinite;
+}
+
+@keyframes installowBannerFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+#installow-break-close-wrap {
+  position: fixed;
+  right: 20px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2147483647;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  user-select: none;
+  pointer-events: all;
+}
+
+#installow-break-close-btn {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 18px rgba(214, 51, 108, 0.24);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+
+#installow-break-close-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 8px 22px rgba(214, 51, 108, 0.32);
+}
+
+#installow-break-close-btn.holding {
+  transform: scale(0.94);
+}
+
+#installow-break-close-ring {
+  position: absolute;
+  inset: 0;
+  width: 48px;
+  height: 48px;
+  transform: rotate(-90deg);
+  pointer-events: none;
+}
+
+#installow-break-close-ring .ring-track {
+  fill: none;
+  stroke: #ffe0ec;
+  stroke-width: 3.5;
+}
+
+#installow-break-close-ring .ring-arc {
+  fill: none;
+  stroke: #ff4d8d;
+  stroke-width: 3.5;
+  stroke-linecap: round;
+  stroke-dasharray: 125.66;
+  stroke-dashoffset: 125.66;
+}
+
+#installow-break-close-x {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1;
+  color: #d6336c;
+  pointer-events: none;
+}
+
+#installow-break-hold-hint {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #b51d54;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #ffc6da;
+  border-radius: 999px;
+  padding: 2px 7px;
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+#installow-bunny-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+#installow-bunny-actor {
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  transform: translate(-50%, -50%);
+  will-change: left, top, transform;
+  filter: drop-shadow(0 8px 16px rgba(80, 30, 50, 0.22));
+}
+
+#installow-bunny-count-pill {
+  position: absolute;
+  right: -12px;
+  top: 48px;
+  min-width: 30px;
+  height: 26px;
+  padding: 0 9px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #ff7aa8;
+  color: #d6336c;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 14px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 10px rgba(214, 51, 108, 0.2);
+}
+
+#installow-tap-ring {
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 999px;
+  border: 3px solid #ff5f9e;
+  transform: translate(-50%, -50%) scale(0.4);
+  opacity: 0;
+  pointer-events: none;
+}
+
+#installow-tap-ring.pop {
+  animation: installowTapPop 0.45s ease-out forwards;
+}
+
+@keyframes installowTapPop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.4);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1.9);
+  }
+}
