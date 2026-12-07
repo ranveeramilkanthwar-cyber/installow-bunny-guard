@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Installow Bunny Guard</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <img src="icons/icon48.png" alt="Bunny" class="avatar" />
+      <div>
+        <h1>Bunny Guard</h1>
+        <p class="subtitle" id="popup-subtitle">20-min daily Instagram limit</p>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span class="label">Time Used Today</span>
+        <span class="value" id="time-used">00:00</span>
+        <span class="sub" id="limit-sub">of 20:00 max</span>
+      </div>
+      <div class="stat-box">
+        <span class="label">Reels &amp; Posts</span>
+        <span class="value accent" id="item-count">0</span>
+        <span class="sub" id="split-count">0 reels · 0 posts</span>
+      </div>
+    </div>
+
+    <div class="progress-track">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+
+    <div class="status-row">
+      <span class="dot" id="native-dot"></span>
+      <span id="native-status">Checking desktop bunny...</span>
+    </div>
+
+    <div class="btn-group">
+      <button id="dashboard-btn" class="btn btn-primary">Open Full Dashboard</button>
+      <button id="preview-btn" class="btn btn-secondary">Preview Cute Bunny</button>
+    </div>
+    <p class="hint" id="hint-text"></p>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
