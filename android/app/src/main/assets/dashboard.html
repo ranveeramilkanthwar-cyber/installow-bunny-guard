@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Installow Bunny Guard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+  </div>
+
+  <div id="dash-break-close-wrap" class="dash-break-close-wrap hidden" title="Hold for 3 seconds to close break">
+    <button id="dash-break-close-btn" class="dash-break-close-btn" type="button">
+      <svg class="dash-break-ring" viewBox="0 0 48 48">
+        <circle class="dash-ring-track" cx="24" cy="24" r="20" />
+        <circle class="dash-ring-arc" id="dash-ring-arc" cx="24" cy="24" r="20" />
+      </svg>
+      <span class="dash-break-x">✕</span>
+    </button>
+    <span class="dash-break-hint" id="dash-break-hint">Hold 3s</span>
+  </div>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="mascot-wrap" id="mascot-btn" title="Tap to pet the bunny!">
+          <svg class="mascot-svg" viewBox="0 0 120 120" width="56" height="56" aria-hidden="true">
+            <circle cx="60" cy="64" r="50" fill="#ffe6f0" />
+            <g class="mascot-ears">
+              <ellipse cx="47" cy="30" rx="9" ry="22" transform="rotate(-8 47 30)" fill="#fffafc" stroke="#e686a9" stroke-width="2.5" />
+              <ellipse cx="47" cy="31" rx="4.5" ry="14" transform="rotate(-8 47 31)" fill="#ffb4cf" />
+              <ellipse cx="73" cy="30" rx="9" ry="22" transform="rotate(8 73 30)" fill="#fffafc" stroke="#e686a9" stroke-width="2.5" />
+              <ellipse cx="73" cy="31" rx="4.5" ry="14" transform="rotate(8 73 31)" fill="#ffb4cf" />
+            </g>
+            <ellipse cx="60" cy="66" rx="25" ry="21" fill="#fffafc" stroke="#e686a9" stroke-width="2.5" />
+            <ellipse cx="43" cy="71" rx="5.5" ry="3.4" fill="#ff97bd" opacity="0.8" />
+            <ellipse cx="77" cy="71" rx="5.5" ry="3.4" fill="#ff97bd" opacity="0.8" />
+            <g class="mascot-eyes" id="mascot-eyes-normal">
+              <circle cx="50" cy="64" r="3.8" fill="#38212e" />
+              <circle cx="48.8" cy="62.6" r="1.2" fill="#ffffff" />
+              <circle cx="70" cy="64" r="3.8" fill="#38212e" />
+              <circle cx="68.8" cy="62.6" r="1.2" fill="#ffffff" />
+            </g>
+            <g id="mascot-eyes-happy" style="display:none">
+              <path d="M45 64 Q50 58 55 64" fill="none" stroke="#38212e" stroke-width="2.4" stroke-linecap="round" />
+              <path d="M65 64 Q70 58 75 64" fill="none" stroke="#38212e" stroke-width="2.4" stroke-linecap="round" />
+            </g>
+            <line x1="36" y1="67" x2="44" y2="68" stroke="#d890ab" stroke-width="1.3" stroke-linecap="round" />
+            <line x1="36" y1="71" x2="44" y2="70" stroke="#d890ab" stroke-width="1.3" stroke-linecap="round" />
+            <line x1="76" y1="68" x2="84" y2="67" stroke="#d890ab" stroke-width="1.3" stroke-linecap="round" />
+            <line x1="76" y1="70" x2="84" y2="71" stroke="#d890ab" stroke-width="1.3" stroke-linecap="round" />
+            <ellipse cx="60" cy="69" rx="3.2" ry="2.2" fill="#ff6599" />
+            <path d="M55 73 Q60 77 65 73" fill="none" stroke="#b56582" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span class="mascot-heart" id="mascot-heart">♥</span>
+        </div>
+        <div>
+          <div class="brand-title-row">
+            <h1>Installow Bunny Guard</h1>
+            <span class="pill-badge" id="account-pill">App &amp; Chrome</span>
+          </div>
+          <p class="brand-sub" id="today-date">Today</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="status-chip" id="guard-status-chip">Checking status...</span>
+        <button id="open-insta-app-btn" class="btn btn-outline">Open Instagram App</button>
+        <button id="open-insta-chrome-btn" class="btn btn-outline">Open in Chrome</button>
+        <button id="preview-bunny-btn" class="btn btn-primary">Preview Cute Bunny</button>
+      </div>
+    </header>
+
+    <section class="card setup-card" id="setup-card">
+      <div class="setup-header">
+        <div>
+          <h3>Phone Guard Permissions (Instagram App + Chrome)</h3>
+          <p class="setup-sub" id="setup-sub">Allow these permissions so Bunny Guard works automatically in the background over Instagram &amp; Chrome.</p>
+        </div>
+        <span class="native-pill" id="guard-pill">
+          <span class="dot warn" id="native-dot"></span>
+          <span id="native-text">Checking permissions...</span>
+        </span>
+      </div>
+      <div class="perm-list" id="perm-list">
+        <button id="perm-notif-btn" class="perm-row" type="button">
+          <span class="perm-name">1. Notifications (Background Guardian)</span>
+          <span class="perm-badge" id="perm-notif-badge">Tap to Allow</span>
+        </button>
+        <button id="perm-overlay-btn" class="perm-row" type="button">
+          <span class="perm-name">2. Display Over Other Apps (Bunny &amp; Badge)</span>
+          <span class="perm-badge" id="perm-overlay-badge">Tap to Allow</span>
+        </button>
+        <button id="perm-battery-btn" class="perm-row" type="button">
+          <span class="perm-name">3. Unrestricted Background (No Battery Sleep)</span>
+          <span class="perm-badge" id="perm-battery-badge">Tap to Allow</span>
+        </button>
+        <button id="perm-usage-btn" class="perm-row" type="button">
+          <span class="perm-name">4. Usage Access (Instagram App Detection)</span>
+          <span class="perm-badge" id="perm-usage-badge">Tap to Allow</span>
+        </button>
+        <button id="perm-a11y-btn" class="perm-row" type="button">
+          <span class="perm-name">5. Accessibility Guard (Reels/Posts + Chrome)</span>
+          <span class="perm-badge" id="perm-a11y-badge">Tap to Allow</span>
+        </button>
+      </div>
+      <div class="setup-actions" id="setup-actions">
+        <button id="grant-next-btn" class="btn btn-primary btn-sm">Grant Next Missing Permission</button>
+        <button id="open-appinfo-btn" class="btn btn-outline btn-sm">Restricted Settings Help</button>
+      </div>
+      <p class="setup-tip" id="setup-tip">
+        Android 13+ sideload tip: If Accessibility toggle is greyed out, tap "Restricted Settings Help" → ⋮ (top-right) → "Allow restricted settings", then enable Installow Bunny Guard.
+      </p>
+    </section>
+
+    <section class="hero-grid">
+      <div class="card hero-card">
+        <div class="ring-wrap">
+          <svg class="ring-svg" viewBox="0 0 140 140">
+            <circle class="ring-bg" cx="70" cy="70" r="58" />
+            <circle class="ring-progress" id="ring-progress" cx="70" cy="70" r="58" />
+          </svg>
+          <div class="ring-center">
+            <div class="ring-time" id="time-used">00:00</div>
+            <div class="ring-max" id="ring-max">of 20:00</div>
+          </div>
+        </div>
+        <div class="hero-meta">
+          <h2>Daily Screen Time</h2>
+          <p class="hero-remaining" id="time-remaining">20:00 remaining today</p>
+          <p class="hero-desc">
+            Active time is counted automatically whenever you use the Instagram App or Chrome on instagram.com.
+          </p>
+
+          <div class="limit-editor">
+            <div class="limit-row">
+              <label for="limit-input" class="limit-label">Daily Limit (min):</label>
+              <input id="limit-input" type="number" min="1" max="240" step="1" value="20" class="limit-input" />
+              <button id="save-limit-btn" class="btn btn-primary btn-sm">Save</button>
+            </div>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" data-mins="10">10m</button>
+              <button type="button" class="preset-btn" data-mins="15">15m</button>
+              <button type="button" class="preset-btn" data-mins="20">20m</button>
+              <button type="button" class="preset-btn" data-mins="30">30m</button>
+              <button type="button" class="preset-btn" data-mins="45">45m</button>
+              <span class="limit-feedback" id="limit-feedback"></span>
+            </div>
+          </div>
+
+          <div class="limit-editor break-editor">
+            <div class="limit-row">
+              <label class="break-toggle-label">
+                <input id="break-enabled" type="checkbox" checked />
+                <span>Bunny Break every (min):</span>
+              </label>
+              <input id="break-input" type="number" min="1" max="120" step="1" value="8" class="limit-input" />
+              <label for="break-duration-input" class="limit-label">for (min):</label>
+              <input id="break-duration-input" type="number" min="1" max="30" step="1" value="2" class="limit-input" />
+              <button id="save-break-btn" class="btn btn-primary btn-sm">Save</button>
+            </div>
+            <div class="preset-row">
+              <span class="preset-tag">Every:</span>
+              <button type="button" class="break-preset-btn" data-bmins="5">5m</button>
+              <button type="button" class="break-preset-btn" data-bmins="8">8m</button>
+              <button type="button" class="break-preset-btn" data-bmins="10">10m</button>
+              <button type="button" class="break-preset-btn" data-bmins="15">15m</button>
+              <span class="preset-tag">Length:</span>
+              <button type="button" class="break-dur-btn" data-dmins="1">1m</button>
+              <button type="button" class="break-dur-btn" data-dmins="2">2m</button>
+              <button type="button" class="break-dur-btn" data-dmins="3">3m</button>
+              <button type="button" class="break-dur-btn" data-dmins="5">5m</button>
+            </div>
+            <div class="preset-row">
+              <button id="preview-break-btn" class="btn btn-outline btn-sm">Preview 4 Bunnies</button>
+              <button id="start-break-now-btn" class="btn btn-primary btn-sm">Start Break Now</button>
+              <span class="break-status-inline" id="break-status-inline">Next break in 08:00</span>
+              <span class="limit-feedback" id="break-feedback"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="card kpi-card">
+          <span class="kpi-label">Total Reels &amp; Posts</span>
+          <span class="kpi-value accent" id="total-items">0</span>
+          <span class="kpi-sub">Shown on floating badge &amp; bunny</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Reels Watched</span>
+          <span class="kpi-value" id="reels-count">0</span>
+          <span class="kpi-sub">Short-form videos today</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Posts Viewed</span>
+          <span class="kpi-value" id="posts-count">0</span>
+          <span class="kpi-sub">Feed &amp; photo posts today</span>
+        </div>
+        <div class="card kpi-card">
+          <span class="kpi-label">Opens / Bunny Closes</span>
+          <span class="kpi-value" id="opens-blocks">0 / 0</span>
+          <span class="kpi-sub">Visits vs post-limit closes</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="panels-grid">
+      <div class="card panel">
+        <div class="panel-header">
+          <h3>Last 7 Days Usage</h3>
+          <span class="panel-sub" id="chart-limit-sub">20-min daily limit line</span>
+        </div>
+        <div class="chart-area" id="weekly-chart"></div>
+      </div>
+
+      <div class="card panel">
+        <div class="panel-header">
+          <h3>Today's Activity Log</h3>
+          <span class="panel-sub">Opens &amp; Bunny Guard closes</span>
+        </div>
+        <ul class="list" id="events-list"></ul>
+      </div>
+
+      <div class="card panel wide-panel">
+        <div class="panel-header">
+          <h3>Recently Watched Reels &amp; Posts Today</h3>
+          <span class="panel-sub">Tracked locally across App &amp; Chrome</span>
+        </div>
+        <div class="recent-grid" id="recent-items"></div>
+      </div>
+    </section>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>
