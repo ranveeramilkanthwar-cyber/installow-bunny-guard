@@ -1,0 +1,17 @@
+# Android build & local secrets
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/installow-release.keystore
+*.iml
+.idea/
+
+# Python cache
+native/__pycache__/
+*.pyc
+__pycache__/
+
+# OS / temp
+.DS_Store
+Thumbs.db
