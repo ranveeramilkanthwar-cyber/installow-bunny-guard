@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Installow Bunny Guard</string>
+    <string name="accessibility_service_label">Installow Bunny Guard</string>
+    <string name="accessibility_service_description">Tracks your daily Instagram time limit and Reels/Posts count across both the Instagram app and Chrome/browsers, and shows the cute Bunny overlay when your break or daily limit arrives.</string>
+</resources>
