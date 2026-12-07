@@ -1,0 +1,48 @@
+{
+  "manifest_version": 3,
+  "name": "Installow Bunny Guard",
+  "version": "1.0.0",
+  "description": "Tracks your 20-minute daily Instagram limit and counts Reels & Posts. A cute bunny walks up to close the tab when time is up!",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsb79CjiYqUhfc9ci72+WXGoIAKa/7elVMmwi1ggOWHFLLAnjgZAgi1sBg55Drfqe+Rl1nTC099AHXp1Dc3tpaWk3ax0nLQPk7LkQ5DzQigdOoeOG/Z7dDANTlvcKyuali6IedSvVVqkz/0EMa0PXjpRClUizFvrznTip8ioP6SDDg4leB1kTTvIK2hQqC8rgEcZTrtIqjAaX/lVKcOfTEoFOgEE7/voSEgwUOzKiDjCr4xcs81/fvc9Ucsi5RV9pahLEI/1DgaGBv5D3rRoURsEeIccjWzQoHox3340RkR7aX6CXoghr7CVtpqMd5Tjd9tDPcA9nJqC4N8+Lhkp+wQIDAQAB",
+  "permissions": [
+    "tabs",
+    "storage",
+    "alarms",
+    "nativeMessaging",
+    "scripting"
+  ],
+  "host_permissions": [
+    "*://*.instagram.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.instagram.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "content.css"
+      ],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Installow Bunny Guard",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
