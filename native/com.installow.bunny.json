@@ -1,0 +1,9 @@
+{
+    "path":  "M:\\installow\\native\\bunny_host.bat",
+    "description":  "Installow Cute Desktop Bunny Overlay for Chrome",
+    "name":  "com.installow.bunny",
+    "allowed_origins":  [
+                            "chrome-extension://hngeiogaefaiobibmeofnjaifppcdipo/"
+                        ],
+    "type":  "stdio"
+}
